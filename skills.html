@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0A0F1A" />
   <script>try{var t=localStorage.getItem('ao_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <title>Data Engineering Stack &amp; Tools — Adil Osman</title>
-  <meta name="description" content="Technical stack of Adil Osman — Python, SQL, dbt, Airflow, BigQuery, ClickHouse, DuckDB, Debezium, Redpanda, Great Expectations, OpenLineage and more." />
+  <meta name="description" content="Technical stack of Adil Osman — Python, SQL, dbt, Airflow, BigQuery, ClickHouse and more, learned while studying part-time and working full-time in data." />
   <meta property="og:title" content="Stack — Adil Osman" />
   <meta property="og:description" content="Technical stack: Python, SQL, dbt, Airflow, BigQuery, ClickHouse, DuckDB, Debezium, Redpanda, and more." />
   <meta property="og:type" content="website" />
@@ -90,6 +90,31 @@
     .sk-also strong { color: var(--text-secondary); font-weight: 500; }
     @media (max-width: 860px) { .sk-grid { grid-template-columns: 1fr; } .sk-group { padding: 1.4rem 1.25rem 1rem; } }
 
+    /* Learned while studying and working */
+    .learned { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.25rem 2.25rem 2rem; margin-bottom: 3rem; }
+    .learned .sp-title em { font-style: italic; color: var(--accent); }
+    .learned .section-label { margin-bottom: 0.9rem; }
+    .lt { margin: 2rem 0 0; }
+    .lt-row { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 1rem; align-items: center; padding: 0.3rem 0; }
+    .lt-label { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-tertiary); }
+    .lt-row.is-both .lt-label { color: var(--accent); }
+    .lt-track { position: relative; height: 30px; border-radius: 6px; background: repeating-linear-gradient(to right, var(--border) 0, var(--border) 1px, transparent 1px, transparent calc(100% / 6)); }
+    .lt-bar { position: absolute; top: 6px; bottom: 6px; left: var(--s); width: var(--w); border-radius: 100px; }
+    .lt-bar.study { background: var(--text-tertiary); opacity: 0.55; }
+    .lt-bar.work { background: var(--accent-mid); border: 1px solid var(--accent); }
+    .lt-bar.both { background: var(--accent); }
+    .lt-years { display: grid; grid-template-columns: repeat(6, 1fr); font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; color: var(--text-tertiary); padding-top: 0.35rem; }
+    .lt-cap { margin-top: 0.9rem; font-size: 0.8125rem; line-height: 1.6; color: var(--text-tertiary); }
+    .learned-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .learned-cols h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.3; color: var(--text-primary); margin-bottom: 0.4rem; }
+    .learned-cols p { font-size: 0.9rem; line-height: 1.65; color: var(--text-secondary); }
+    @media (max-width: 760px) {
+      .learned { padding: 1.5rem 1.25rem; }
+      .lt-row { grid-template-columns: 1fr; gap: 0.3rem; padding: 0.45rem 0; }
+      .lt-years-row .lt-label { display: none; }
+      .learned-cols { grid-template-columns: 1fr; gap: 1.25rem; }
+    }
+
     /* Tool badge strip */
     .tool-strip {
       display: flex; flex-wrap: wrap; gap: 0.5rem;
@@ -136,7 +161,7 @@
   <div class="wrap">
     <div class="page-hero-label">Technical Stack</div>
     <h1 class="page-hero-title">What I work <em>with</em>.</h1>
-    <p class="page-hero-sub">The tools I use in real work and public projects, and what each one did there.</p>
+    <p class="page-hero-sub">The tools I use in real work and public projects, and what each one did there. Most of them I learned while studying and working at the same time.</p>
   </div>
 </div>
 
@@ -144,6 +169,34 @@
   <div class="wrap">
     <div class="skills-intro reveal">
       Six areas, and for each tool, where I've used it. Everything in these cards has <strong>shipped in paid work or in a project on this site</strong>. Tools I only know at a working level are listed separately underneath.
+    </div>
+
+    <!-- Learned while studying and working -->
+    <div class="learned reveal" role="region" aria-labelledby="learned-heading">
+      <div class="section-label" aria-hidden="true">How I learned it</div>
+      <h2 class="sp-title" id="learned-heading">Learned while <em>studying and working</em>.</h2>
+      <p class="sp-lead">Most of this stack was picked up in two places at once. I studied part-time at Birkbeck from 2021 to 2025 and worked full-time in data for the last two years of the degree, so what I learned in lectures went into use at work, and problems from work came back into my studies. Freelance work in 2026 then added Snowflake and Terraform.</p>
+      <div class="lt" role="img" aria-label="Timeline, 2021 to 2026. Studying: BSc at Birkbeck, part-time, 2021 to 2025. Working: HQ Analytics 2023 to 2024, Somalis in Tech 2024 to 2025, freelance in 2026. Studying and working overlapped from mid 2023 to mid 2025.">
+        <div class="lt-row"><div class="lt-label">Studying</div><div class="lt-track"><span class="lt-bar study" style="--s:12.5%;--w:62.5%"></span></div></div>
+        <div class="lt-row"><div class="lt-label">Working</div><div class="lt-track"><span class="lt-bar work" style="--s:40.3%;--w:12.5%"></span><span class="lt-bar work" style="--s:54.2%;--w:22.2%"></span><span class="lt-bar work" style="--s:83.3%;--w:12.5%"></span></div></div>
+        <div class="lt-row is-both"><div class="lt-label">Both at once</div><div class="lt-track"><span class="lt-bar both" style="--s:40.3%;--w:34.7%"></span></div></div>
+        <div class="lt-row lt-years-row" aria-hidden="true"><div class="lt-label"></div><div class="lt-years"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
+      </div>
+      <p class="lt-cap">BSc Data Science &amp; Computing at Birkbeck, part-time, 2021 to 2025 · Data Analyst at HQ Analytics, 2023 to 2024 · Data Engineer at Somalis in Tech, 2024 to 2025 · Freelance, 2026.</p>
+      <div class="learned-cols">
+        <div>
+          <h3>From the degree</h3>
+          <p>Statistics, machine learning, databases and software engineering. Python, SQL, Java and R started here, along with the TensorFlow work for my dissertation.</p>
+        </div>
+        <div>
+          <h3>From the job</h3>
+          <p>Pipelines that had to land on time for real stakeholders. Airflow, dbt, AWS, Power BI and Tableau were all learned against deadlines at HQ Analytics and Somalis in Tech.</p>
+        </div>
+        <div>
+          <h3>Where they met</h3>
+          <p>I took Database Management in my final year and scored 90% while running production pipelines at Somalis in Tech. What I studied and what I shipped were often the same subject.</p>
+        </div>
+      </div>
     </div>
 
     <!-- Quick-scan tool badge strip -->
