@@ -186,6 +186,7 @@
 
   var PROJECTS = {
     'tfl-lakehouse': 'TfL Real-Time Lakehouse',
+    'london-housing': 'London Housing Analytics',
     'streamshop-cdc': 'StreamShop CDC',
     'air-quality-lakehouse': 'London Air Quality Lakehouse',
     'f1-raceops': 'F1 RaceOps Warehouse',
@@ -197,19 +198,19 @@
   };
   var CLIENT = 'Used on freelance client work, so there is no public repo to link.';
   var TOOLS = [
-    { name: 'Python', logo: 'python', role: 'The language behind every ingestion job, sink and model on this site.', all: true, uses: ['tfl-lakehouse', 'streamshop-cdc', 'air-quality-lakehouse', 'ai-trading-agent'] },
-    { name: 'SQL', logo: 'sql', role: 'Modelling, testing and tuning queries in every warehouse I build.', uses: ['f1-raceops', 'premier-league-warehouse', 'mini-lake'] },
-    { name: 'dbt', logo: 'dbt', role: 'Staging-to-mart models with tests, so transformations are reviewed like code.', uses: ['tfl-lakehouse', 'streamshop-cdc', 'air-quality-lakehouse', 'f1-raceops', 'premier-league-warehouse', 'mini-lake'] },
+    { name: 'Python', logo: 'python', role: 'The language behind every ingestion job, sink and model on this site.', all: true, uses: ['london-housing', 'tfl-lakehouse', 'streamshop-cdc', 'air-quality-lakehouse', 'ai-trading-agent'] },
+    { name: 'SQL', logo: 'sql', role: 'Modelling, testing and tuning queries in every warehouse I build.', uses: ['london-housing', 'f1-raceops', 'premier-league-warehouse', 'mini-lake'] },
+    { name: 'dbt', logo: 'dbt', role: 'Staging-to-mart models with tests, so transformations are reviewed like code.', uses: ['london-housing', 'tfl-lakehouse', 'streamshop-cdc', 'air-quality-lakehouse', 'f1-raceops', 'premier-league-warehouse', 'mini-lake'] },
     { name: 'Airflow', logo: 'apacheairflow', role: 'Schedules ingestion and keeps each run observable.', uses: ['tfl-lakehouse', 'air-quality-lakehouse'] },
     { name: 'DuckDB', logo: 'duckdb', role: 'Fast local analytics straight over Parquet files.', uses: ['tfl-lakehouse', 'mini-lake'] },
-    { name: 'PostgreSQL', logo: 'postgresql', role: 'Source database for change data capture, and a serving layer.', uses: ['streamshop-cdc', 'air-quality-lakehouse'] },
+    { name: 'PostgreSQL', logo: 'postgresql', role: 'Source database for change data capture, and a serving layer.', uses: ['london-housing', 'streamshop-cdc', 'air-quality-lakehouse'] },
     { name: 'BigQuery', logo: 'googlebigquery', role: 'Cloud warehouse for dimensional marts and incremental models.', uses: ['premier-league-warehouse'] },
     { name: 'ClickHouse', logo: 'clickhouse', role: 'Column store for query-ready facts from streamed changes.', uses: ['streamshop-cdc'] },
     { name: 'Redpanda', logo: 'redpanda', role: 'Kafka-compatible broker that holds change events in order.', uses: ['streamshop-cdc'] },
     { name: 'Debezium', logo: 'debezium', role: 'Captures row-level changes from Postgres as events.', uses: ['streamshop-cdc'] },
     { name: 'Great Expectations', logo: 'greatexpectations', role: 'Validates every batch before it is trusted.', uses: ['tfl-lakehouse'] },
-    { name: 'GitHub Actions', logo: 'githubactions', role: 'CI that runs dbt builds and tests on every push.', uses: ['f1-raceops', 'premier-league-warehouse', 'mini-lake'] },
-    { name: 'Docker', logo: 'docker', role: 'Packages services so a stack runs the same anywhere.', uses: ['ai-trading-agent'] },
+    { name: 'GitHub Actions', logo: 'githubactions', role: 'CI that runs dbt builds and tests on every push.', uses: ['london-housing', 'f1-raceops', 'premier-league-warehouse', 'mini-lake'] },
+    { name: 'Docker', logo: 'docker', role: 'Packages services so a stack runs the same anywhere.', uses: ['london-housing', 'ai-trading-agent'] },
     { name: 'AWS', logo: 'amazonwebservices', role: 'S3, IAM, EC2 and RDS on freelance and Somalis in Tech work.', note: 'Used on client and community work, so there is no public repo to link.' },
     { name: 'Snowflake', logo: 'snowflake', role: 'Cloud warehouse on client data platforms.', note: CLIENT },
     { name: 'Terraform', logo: 'terraform', role: 'Infrastructure defined as code for client platforms.', note: CLIENT },
