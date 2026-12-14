@@ -1168,6 +1168,73 @@ a.post-back { padding-block: 3px; }
   .lightbox-close { top: -2.5rem; right: 0; }
 }
 
+/* ── Project card image gallery ── */
+.pcard-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+}
+.pcard-gallery a {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-elevated, #161F30);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.pcard-gallery a:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+.pcard-gallery figure { margin: 0; }
+.pcard-gallery img {
+  display: block;
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  object-position: center;
+}
+.pcard-gallery img.pos-top { object-position: top; }
+.pcard-gallery img.pos-left { object-position: left top; }
+.pcard-gallery figcaption {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  padding: 0.4rem 0.55rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Wide cards: four even tiles */
+.pcard-gallery.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.pcard-gallery.cols-4 img { height: 150px; }
+
+/* Wide cards: one large hero shot beside a block of smaller tiles */
+.pcard-gallery.is-feature { grid-template-columns: 2fr repeat(var(--tile-cols, 2), 1fr); }
+.pcard-gallery.is-feature a,
+.pcard-gallery.is-feature figure { display: flex; flex-direction: column; height: 100%; }
+.pcard-gallery.is-feature img { height: 130px; }
+.pcard-gallery.is-feature a:first-child { grid-row: span 2; }
+.pcard-gallery.is-feature a:first-child img { flex: 1 1 0; height: auto; min-height: 220px; object-position: left top; }
+.pcard-gallery.is-feature a:first-child figcaption { color: var(--text-secondary); }
+
+@media (max-width: 900px) {
+  .pcard-gallery img { height: 140px; }
+  .pcard-gallery.cols-4 { grid-template-columns: repeat(2, 1fr); }
+  .pcard-gallery.is-feature { grid-template-columns: repeat(2, 1fr); }
+  .pcard-gallery.is-feature a:first-child { grid-column: 1 / -1; grid-row: auto; }
+  .pcard-gallery.is-feature a:first-child img { flex: none; height: 240px; min-height: 0; }
+}
+@media (max-width: 520px) {
+  .pcard-gallery,
+  .pcard-gallery.cols-4,
+  .pcard-gallery.is-feature { grid-template-columns: 1fr; }
+  .pcard-gallery img,
+  .pcard-gallery.cols-4 img,
+  .pcard-gallery.is-feature img { height: 180px; }
+  .pcard-gallery.is-feature a:first-child img { height: 200px; }
+}
+
 /* ================================================================
    COMMAND PALETTE (Cmd/Ctrl+K)
 ================================================================ */

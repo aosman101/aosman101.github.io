@@ -25,7 +25,7 @@
   <link rel="canonical" href="https://aosman101.github.io/projects.html" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/style.css?v=20261113" />
+  <link rel="stylesheet" href="assets/style.css?v=20261214" />
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
   <script type="application/ld+json">
   {
@@ -90,51 +90,12 @@
     .github-cta-title { font-size: 0.9375rem; font-weight: 500; color: var(--text-primary); }
     .github-cta-sub { font-size: 0.8125rem; color: var(--text-secondary); margin-top: 0.2rem; }
 
-    /* Project card image gallery */
-    .pcard-gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
-      margin: 0 0 1.25rem;
-    }
-    .pcard-gallery a {
-      display: block;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      background: var(--bg-elevated, #161F30);
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .pcard-gallery a:hover { border-color: var(--border-hover); transform: translateY(-2px); }
-    .pcard-gallery img {
-      display: block;
-      width: 100%;
-      height: 110px;
-      object-fit: cover;
-      object-position: center;
-    }
-    .pcard-gallery figcaption {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-tertiary);
-      padding: 0.4rem 0.55rem;
-      border-top: 1px solid var(--border);
-    }
-
     @media (max-width: 900px) {
       .projects-grid { grid-template-columns: 1fr; }
       .other-grid { grid-template-columns: repeat(2, 1fr); }
-      .pcard-gallery img { height: 140px; }
     }
     @media (max-width: 640px) {
       .other-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 520px) {
-      .pcard-gallery { grid-template-columns: 1fr; }
-      .pcard-gallery img { height: 180px; }
     }
   </style>
 </head>
@@ -198,6 +159,32 @@
         </div>
         <h3 class="pcard-title">TfL Real-Time Lakehouse</h3>
         <p class="pcard-desc">Real-time London transport data on your laptop. Airflow ingests TfL bus and tube arrivals and stores them in Parquet. dbt and DuckDB handle transformation, Great Expectations validates every batch, and OpenLineage provides full data lineage tracking — a completely observable, production-pattern lakehouse with zero cloud dependency.</p>
+        <div class="pcard-gallery cols-4" role="list" aria-label="TfL Real-Time Lakehouse sample outputs">
+          <a href="assets/projects/tfl-lakehouse/live-arrivals.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size live arrivals">
+            <figure>
+              <img src="assets/projects/tfl-lakehouse/live-arrivals-thumb.webp" class="pos-left" width="720" height="457" alt="Latest TfL Underground arrivals read from the Parquet lake with pandas — stop, line, destination and seconds to station." loading="lazy" decoding="async" />
+              <figcaption>Live arrivals</figcaption>
+            </figure>
+          </a>
+          <a href="assets/projects/tfl-lakehouse/arrivals-by-line.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size arrivals by line">
+            <figure>
+              <img src="assets/projects/tfl-lakehouse/arrivals-by-line-thumb.webp" class="pos-top" width="720" height="774" alt="Arrival counts per Underground line and per stop from the latest ingested Parquet partition." loading="lazy" decoding="async" />
+              <figcaption>Arrivals by line</figcaption>
+            </figure>
+          </a>
+          <a href="assets/projects/tfl-lakehouse/docker-stack.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size docker stack">
+            <figure>
+              <img src="assets/projects/tfl-lakehouse/docker-stack-thumb.webp" class="pos-top" width="720" height="1228" alt="Docker Desktop showing the running stack: Postgres, Redis, Marquez lineage UI and Airflow services." loading="lazy" decoding="async" />
+              <figcaption>Docker stack</figcaption>
+            </figure>
+          </a>
+          <a href="assets/projects/tfl-lakehouse/github-actions-ci.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size ci build">
+            <figure>
+              <img src="assets/projects/tfl-lakehouse/github-actions-ci-thumb.webp" class="pos-left" width="720" height="378" alt="GitHub Actions build passing: dependency install, flake8 lint and pytest." loading="lazy" decoding="async" />
+              <figcaption>CI build</figcaption>
+            </figure>
+          </a>
+        </div>
         <div class="case-grid" aria-label="TfL Real-Time Lakehouse case study summary">
           <div class="case-item">
             <div class="case-label">Problem</div>
@@ -231,6 +218,81 @@
         </div>
       </article>
 
+      <!-- London Housing Affordability — wide featured -->
+      <article class="pcard wide reveal" data-cats="analytics de" id="london-housing">
+        <div class="pcard-top">
+          <span class="pcard-tag">Analytics Engineering · Urban Data</span>
+          <a href="https://github.com/aosman101/london-housing-analytics" target="_blank" rel="noopener noreferrer" aria-label="View London Housing Affordability Analytics on GitHub">
+            <svg class="pcard-arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 15L15 3M15 3H7M15 3v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <h3 class="pcard-title">London Housing Affordability &amp; Rental Pressure</h3>
+        <p class="pcard-desc">End-to-end analytics pipeline that turns official HM Land Registry and ONS releases into borough-level affordability metrics for all 33 London local authorities. Python downloads and normalises each release, PostgreSQL stores it, dbt builds and tests the marts, and the results ship as a published report, an 8-page interactive dashboard and Tableau extracts.</p>
+        <div class="pcard-gallery is-feature" role="list" aria-label="London housing analytics sample outputs">
+          <a href="assets/projects/london-housing/report-homepage.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size published report">
+            <figure>
+              <img src="assets/projects/london-housing/report-homepage-thumb.webp" width="1400" height="780" alt="London housing affordability report homepage — &quot;A typical London home costs 11.9 years of a local full-time salary&quot;, beside a borough map shaded by price-to-earnings ratio." loading="lazy" decoding="async" />
+              <figcaption>Published report</figcaption>
+            </figure>
+          </a>
+          <a href="assets/projects/london-housing/pipeline-map.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size pipeline map">
+            <figure>
+              <img src="assets/projects/london-housing/pipeline-map-thumb.webp" class="pos-left" width="720" height="405" alt="Transit-style pipeline map tracing HM Land Registry and ONS sources through Python, PostgreSQL and dbt marts to Tableau and the dashboard." loading="lazy" decoding="async" />
+              <figcaption>Pipeline map</figcaption>
+            </figure>
+          </a>
+          <a href="assets/projects/london-housing/dashboard-overview.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size interactive dashboard">
+            <figure>
+              <img src="assets/projects/london-housing/dashboard-overview-thumb.webp" class="pos-left" width="720" height="585" alt="Interactive dashboard overview page with KPI tiles, an affordability choropleth and a composite housing stress index by borough." loading="lazy" decoding="async" />
+              <figcaption>Interactive dashboard</figcaption>
+            </figure>
+          </a>
+          <a href="assets/projects/london-housing/affordability-map.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size affordability map">
+            <figure>
+              <img src="assets/projects/london-housing/affordability-map-thumb.webp" width="720" height="600" alt="Choropleth of London boroughs by house price to earnings ratio, February 2026; Kensington and Chelsea is highest at 23.3x." loading="lazy" decoding="async" />
+              <figcaption>Affordability map</figcaption>
+            </figure>
+          </a>
+          <a href="assets/projects/london-housing/rent-vs-price-growth.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size rents vs prices">
+            <figure>
+              <img src="assets/projects/london-housing/rent-vs-price-growth-thumb.webp" width="720" height="540" alt="Scatter of cumulative rent growth against house price growth since 2015 — rents grew faster than prices in all 32 boroughs." loading="lazy" decoding="async" />
+              <figcaption>Rents vs prices</figcaption>
+            </figure>
+          </a>
+        </div>
+        <div class="case-grid" aria-label="London housing analytics case study summary">
+          <div class="case-item">
+            <div class="case-label">Problem</div>
+            <div class="case-text">Prices, rents and pay sit in separate official releases, each with its own layout, vintage and quality caveats.</div>
+          </div>
+          <div class="case-item">
+            <div class="case-label">Build</div>
+            <div class="case-text">Config-driven Python ingestion, PostgreSQL, tested dbt staging and marts, CI on fixture data, and report, dashboard and Tableau outputs.</div>
+          </div>
+          <div class="case-item">
+            <div class="case-label">Result</div>
+            <div class="case-text">A home costs 8.8x to 23.3x local pay depending on the borough, and rents are outpacing pay in 18 of 32 boroughs.</div>
+          </div>
+        </div>
+        <div class="project-architecture" aria-label="London housing analytics architecture">
+          <div class="arch-title">Architecture</div>
+          <div class="arch-row">
+            <div class="arch-node">Land Registry + ONS</div>
+            <div class="arch-node">Python</div>
+            <div class="arch-node">PostgreSQL</div>
+            <div class="arch-node">dbt Marts</div>
+            <div class="arch-node">Report + Dashboard</div>
+          </div>
+        </div>
+        <div class="pcard-stack">
+          <span class="badge">Python</span><span class="badge">PostgreSQL</span><span class="badge">dbt</span><span class="badge">Docker</span><span class="badge">GitHub Actions</span><span class="badge">Tableau</span>
+        </div>
+        <div class="case-links">
+          <a href="https://aosman101.github.io/london-housing-analytics/" target="_blank" rel="noopener noreferrer" class="btn-link">Read the report <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 6.5h11M7 1l5.5 5.5L7 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="https://github.com/aosman101/london-housing-analytics" target="_blank" rel="noopener noreferrer" class="btn-link">Source code <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 6.5h11M7 1l5.5 5.5L7 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+
       <!-- 2. StreamShop CDC -->
       <article class="pcard reveal d1" data-cats="de streaming" id="streamshop-cdc">
         <div class="pcard-top">
@@ -241,6 +303,26 @@
         </div>
         <h3 class="pcard-title">StreamShop CDC Analytics Stack</h3>
         <p class="pcard-desc">Production-style Change Data Capture pipeline: Postgres → Debezium → Redpanda (Kafka-compatible API) → ClickHouse. Includes a synthetic e-commerce event generator, Python CDC sink, and dbt models with tests for analytical queries on captured changes.</p>
+        <div class="pcard-gallery" role="list" aria-label="StreamShop CDC sample outputs">
+          <a href="assets/projects/streamshop-cdc/redpanda-topics.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size redpanda topics">
+            <figure>
+              <img src="assets/projects/streamshop-cdc/redpanda-topics-thumb.webp" class="pos-top" width="720" height="614" alt="Redpanda Console listing the Debezium CDC topics for customers, orders, order items, products and outbox events." loading="lazy" decoding="async" />
+              <figcaption>Redpanda topics</figcaption>
+            </figure>
+          </a>
+          <a href="assets/projects/streamshop-cdc/clickhouse-monitoring.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size clickhouse metrics">
+            <figure>
+              <img src="assets/projects/streamshop-cdc/clickhouse-monitoring-thumb.webp" class="pos-top" width="720" height="394" alt="ClickHouse monitoring dashboard showing queries per second, CPU usage and merges while CDC events stream in." loading="lazy" decoding="async" />
+              <figcaption>ClickHouse metrics</figcaption>
+            </figure>
+          </a>
+          <a href="assets/projects/streamshop-cdc/dbt-build.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size dbt build">
+            <figure>
+              <img src="assets/projects/streamshop-cdc/dbt-build-thumb.webp" class="pos-left" width="720" height="473" alt="dbt build against ClickHouse: SCD2 snapshot, staging views and dimensional tables with 16 of 16 steps passing." loading="lazy" decoding="async" />
+              <figcaption>dbt build</figcaption>
+            </figure>
+          </a>
+        </div>
         <div class="case-grid" aria-label="StreamShop CDC case study summary">
           <div class="case-item">
             <div class="case-label">Problem</div>
@@ -363,6 +445,26 @@
         </div>
         <h3 class="pcard-title">Premier League Analytics Warehouse</h3>
         <p class="pcard-desc">End-to-end football analytics warehouse on BigQuery, built with dbt and GitHub Actions CI. Covers Premier League seasons 2014–15 to 2024–25 from openfootball JSON, modelled into analytics-ready dimensional tables.</p>
+        <div class="pcard-gallery" role="list" aria-label="Premier League warehouse sample outputs">
+          <a href="assets/projects/premier-league/lineage-graph.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size lineage graph">
+            <figure>
+              <img src="assets/projects/premier-league/lineage-graph-thumb.webp" width="720" height="446" alt="dbt lineage graph from the raw Premier League matches source through staging to team and season-stats marts." loading="lazy" decoding="async" />
+              <figcaption>Lineage graph</figcaption>
+            </figure>
+          </a>
+          <a href="assets/projects/premier-league/attack-defence-rankings.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size attack vs defence">
+            <figure>
+              <img src="assets/projects/premier-league/attack-defence-rankings-thumb.webp" class="pos-left" width="720" height="216" alt="BigQuery result ranking the best attacking and defensive Premier League teams by goals per match." loading="lazy" decoding="async" />
+              <figcaption>Attack vs defence</figcaption>
+            </figure>
+          </a>
+          <a href="assets/projects/premier-league/dbt-run-test.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size dbt run + tests">
+            <figure>
+              <img src="assets/projects/premier-league/dbt-run-test-thumb.webp" class="pos-left" width="720" height="509" alt="dbt run and dbt test on BigQuery with all 11 data tests passing." loading="lazy" decoding="async" />
+              <figcaption>dbt run + tests</figcaption>
+            </figure>
+          </a>
+        </div>
         <div class="project-architecture" aria-label="Premier League warehouse architecture">
           <div class="arch-title">Architecture</div>
           <div class="arch-row">
@@ -488,6 +590,26 @@
         </div>
         <h3 class="pcard-title">Mini Lake — dbt + DuckDB</h3>
         <p class="pcard-desc">Local-first, portable lakehouse demo using dbt and DuckDB. Features versioned seeds, staging-to-marts models, schema tests, auto-generated documentation, and a GitHub Actions CI example — ideal for learning and prototyping analytics engineering patterns.</p>
+        <div class="pcard-gallery" role="list" aria-label="Mini Lake sample outputs">
+          <a href="assets/projects/mini-lake/dbt-seed-build.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size dbt seed + build">
+            <figure>
+              <img src="assets/projects/mini-lake/dbt-seed-build-thumb.webp" class="pos-left" width="720" height="469" alt="dbt seed and dbt build on DuckDB: seed load, staging view, fact table and accepted-values tests all passing." loading="lazy" decoding="async" />
+              <figcaption>dbt seed + build</figcaption>
+            </figure>
+          </a>
+          <a href="assets/projects/mini-lake/dbt-run-test.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size dbt run + test">
+            <figure>
+              <img src="assets/projects/mini-lake/dbt-run-test-thumb.webp" class="pos-left" width="720" height="431" alt="dbt run and dbt test output on DuckDB with all models and tests passing." loading="lazy" decoding="async" />
+              <figcaption>dbt run + test</figcaption>
+            </figure>
+          </a>
+          <a href="assets/projects/mini-lake/github-actions-ci.webp" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="Open full-size ci build">
+            <figure>
+              <img src="assets/projects/mini-lake/github-actions-ci-thumb.webp" class="pos-left" width="720" height="312" alt="GitHub Actions workflow running dbt build against a CI DuckDB file, succeeding in 29 seconds." loading="lazy" decoding="async" />
+              <figcaption>CI build</figcaption>
+            </figure>
+          </a>
+        </div>
         <div class="pcard-stack">
           <span class="badge">dbt</span><span class="badge">DuckDB</span><span class="badge">Python</span><span class="badge">GitHub Actions</span><span class="badge">SQL</span>
         </div>
@@ -668,6 +790,6 @@
   </div>
 </footer>
 
-<script src="assets/script.js?v=20261113"></script>
+<script src="assets/script.js?v=20261214"></script>
 </body>
 </html>
