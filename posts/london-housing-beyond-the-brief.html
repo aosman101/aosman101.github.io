@@ -158,6 +158,8 @@
     }
     .post-figure { margin: 2.25rem 0; }
     .post-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-elevated); }
+    .post-figure.is-tall img { max-width: 520px; margin: 0 auto; }
+    .post-figure.is-tall figcaption { max-width: 520px; margin-left: auto; margin-right: auto; }
     .post-figure figcaption { margin-top: 0.7rem; font-size: 0.85rem; line-height: 1.55; color: var(--text-tertiary); }
     .post-body ol li::marker { color: var(--accent); }
     @media (max-width: 640px) {
@@ -233,6 +235,11 @@
         <li><strong>57 automated tests</strong>, 41 in dbt and 16 in Python. On every push, CI loads fixture data into a real Postgres container and runs the full <code>dbt build</code>.</li>
       </ul>
 
+      <figure class="post-figure">
+        <img src="../assets/projects/london-housing/pipeline-map.webp" width="1800" height="1012" alt="Transit-style pipeline map: HM Land Registry and ONS sources run through download, normalise and load steps into PostgreSQL, dbt staging and marts, then out to Tableau and the dashboard." loading="lazy" decoding="async" />
+        <figcaption>The pipeline drawn as a transit map. Each data source is a line, from the official release to the marts.</figcaption>
+      </figure>
+
       <p>The plumbing wasn't the hard part. Keeping the numbers honest was. Pay data only covered 2025, so a dbt macro attaches earnings only to months within a year of the survey. A test enforces it, so a 1998 house price is never divided by a 2025 salary. Where the ONS marks a borough's pay estimate as imprecise, that flag travels with every row. Where the ONS withholds it entirely, as it does for the City of London, the London-wide figure is used and marked as a fallback.</p>
 
       <p>The marts shipped, the Tableau extracts worked, and the brief was done.</p>
@@ -260,17 +267,32 @@
 
       <p>On price against pay, the most affordable boroughs are Tower Hamlets (8.8&times;), Croydon (8.8&times;) and Newham (9.0&times;), followed by Bexley and Barking and Dagenham. Part of that is the mix of homes: most sales in Tower Hamlets and Newham are flats, which pull the average price down.</p>
 
+      <figure class="post-figure">
+        <img src="../assets/projects/london-housing/affordability-map.webp" width="1800" height="1500" alt="Map of London boroughs shaded by house price as a multiple of local pay in February 2026. Kensington and Chelsea is darkest at 23.3 times; outer east and south London are lightest." loading="lazy" decoding="async" />
+        <figcaption>House price as a multiple of residents' pay, February 2026. The outer east and south are the most affordable.</figcaption>
+      </figure>
+
       <p>That leads to the most useful finding in the project: <strong>what you buy matters more than where you buy.</strong> Across boroughs, the median flat costs 8.4 times local pay. A terraced house costs 13.3 times, and a detached house 26.7 times. Flats cost less than ten times pay in 25 of the 33 boroughs, and they're cheapest against pay in Havering and Bexley (5.5&times;) and Croydon (5.7&times;).</p>
 
+      <figure class="post-figure">
+        <img src="../assets/projects/london-housing/story/property-type-vs-pay.png" width="1600" height="933" alt="Bar chart of median price-to-earnings ratio by property type. Flats are 10.7 times pay in Inner London and 7.2 times in Outer London; detached houses are 35.1 times and 24.9 times." loading="lazy" decoding="async" />
+        <figcaption>Flats against detached houses: the type of home moves affordability more than the borough does.</figcaption>
+      </figure>
+
       <p>The mortgage calculator makes this concrete. Lenders usually cap borrowing at about 4.5 times income. At that limit, a single median earner can't reach the average home in any borough, even with a 10% deposit. Two median earners can reach the average home in 6 boroughs and the average flat in 25.</p>
+
+      <figure class="post-figure is-tall">
+        <img src="../assets/projects/london-housing/story/mortgage-reach-calculator.png" width="1008" height="1184" alt="The report’s mortgage calculator set to two buyers, 4.5 times income, a 10% deposit and a 5.95% rate. Only six boroughs are within reach: Tower Hamlets, Havering, Bexley, Croydon, Newham, and Barking and Dagenham." loading="lazy" decoding="async" />
+        <figcaption>The mortgage calculator in the report. Two median earners at 5.95% can reach the average home in only 6 of 33 boroughs.</figcaption>
+      </figure>
 
       <p>The deposit is a wall of its own. A 10% deposit costs between 10.5 and 28 months of gross pay. Saving 15% of your salary, that's 6 to 16 years.</p>
 
       <p>Renting is no way out. Rent takes between 39% and 83% of median full-time pay, and every borough with rent data is above the usual 30% ceiling. Bromley (39%), Havering (41%) and Croydon (42%) are the least stretched. Kensington and Chelsea (83%) and Westminster (72%) are the most.</p>
 
-      <figure class="post-figure">
-        <img src="../assets/projects/london-housing/affordability-map.webp" width="1800" height="1500" alt="Map of London boroughs shaded by house price as a multiple of local pay in February 2026. Kensington and Chelsea is darkest at 23.3 times; outer east and south London are lightest." loading="lazy" decoding="async" />
-        <figcaption>House price as a multiple of residents' pay, February 2026. The outer east and south are the most affordable.</figcaption>
+      <figure class="post-figure is-tall">
+        <img src="../assets/projects/london-housing/story/rent-share-of-pay.png" width="1600" height="1840" alt="Bar chart of average private rent as a share of median full-time pay for each borough, February 2026. Every borough is above the 30% benchmark, from 83% in Kensington and Chelsea to 39% in Bromley." loading="lazy" decoding="async" />
+        <figcaption>Rent as a share of pay in every borough. The red line is the usual 30% ceiling, and none of them clears it.</figcaption>
       </figure>
 
       <h2>How the market actually looks</h2>
@@ -283,6 +305,11 @@
         <li><strong>Rents have beaten prices everywhere.</strong> Since 2015, the median borough's rent is up 47.5% and its average price 31.7%. In Barking and Dagenham, rents rose 75%.</li>
         <li><strong>The market is quiet, and sales move first.</strong> London recorded 77,988 sales in 2025, less than half the 173,993 recorded in 2002. A change in sales is a much better guide to next year's prices (r&nbsp;=&nbsp;0.53) than to this year's (r&nbsp;=&nbsp;0.17).</li>
       </ul>
+
+      <figure class="post-figure">
+        <img src="../assets/projects/london-housing/story/sales-volume-history.png" width="1600" height="1000" alt="Bar chart of London residential sales per year from 1995 to 2025, peaking at about 174,000 in 2002 and falling below 80,000 from 2023 after the mortgage rate shock." loading="lazy" decoding="async" />
+        <figcaption>Sales per year since 1995. The market is running at less than half its early-2000s peak.</figcaption>
+      </figure>
 
       <p>Rents had been cooling too. Annual rent growth in Inner London peaked at 11.2% in January 2025 and fell to 1.8% by February 2026. For the first time in years, that was slower than pay growth. Then the world moved.</p>
 
@@ -301,6 +328,11 @@
         <li>On 5 November, the Bank raised its rate to 4%, the first rise since 2023.</li>
         <li>The average two-year fixed mortgage rose from 4.83% in January to 5.95% in November. At the same monthly payment, that alone cuts what a buyer can borrow by about 12%.</li>
       </ol>
+
+      <figure class="post-figure">
+        <img src="../assets/projects/london-housing/story/energy-shock-chain.png" width="1568" height="598" alt="Two-row diagram from the Outlook 2027 page. Buyers: oil and gas prices jump, inflation rises, Bank Rate goes up, mortgages cost more, budgets shrink. Renters: higher living costs, costlier refinancing for landlords, landlords sell up, more would-be buyers rent, rents rise." loading="lazy" decoding="async" />
+        <figcaption>From the Outlook 2027 page: one energy shock reaches London housing in two ways, through buyers and through landlords.</figcaption>
+      </figure>
 
       <p>The same shock hits renters from the other side. London's median gross rental yield is 4.3%, while borrowing costs about 6%. A landlord with a mortgage now pays more in interest than the property earns in rent, before any other costs. Add the Renters' Rights Act, which ended no-fault evictions in May 2026, and higher tax on rental income from April 2027, and smaller landlords are selling up. With fewer homes to rent and would-be buyers renting for longer, rent growth picked up again to about 3.5% by September 2026.</p>
 
