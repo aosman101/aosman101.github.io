@@ -325,6 +325,7 @@ if (filterBtns.length && pcards.length) {
     { title: 'Wallet Polymorphism Demo', section: 'Projects', href: 'projects.html#wallet-polymorphism', keywords: 'java oop inheritance polymorphism' },
     { title: 'Casual Coded Correspondence', section: 'Projects', href: 'projects.html#coded-correspondence', keywords: 'python cryptography caesar vigenere cipher jupyter' },
     { title: 'Storage Unit Manager', section: 'Projects', href: 'projects.html#storage-unit-manager', keywords: 'java oop classes' },
+    { title: 'Beyond the brief: what London\u2019s housing data told me', section: 'Writing', href: 'posts/london-housing-beyond-the-brief.html', keywords: 'article housing affordability london boroughs rent mortgage freelance outlook' },
     { title: 'Building the TfL Travel App with Somalis in Tech', section: 'Writing', href: 'posts/building-the-tfl-travel-app-with-somalis-in-tech.html', keywords: 'article community case study travel app' },
     { title: 'Building a Real-Time TfL Lakehouse from Scratch', section: 'Writing', href: 'posts/building-a-tfl-realtime-lakehouse.html', keywords: 'article data engineering streaming pipeline' }
   ];

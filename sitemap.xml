@@ -65,4 +65,11 @@
     <priority>0.7</priority>
   </url>
 
+  <url>
+    <loc>https://aosman101.github.io/posts/london-housing-beyond-the-brief.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>

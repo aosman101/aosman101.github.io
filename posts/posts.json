@@ -1,5 +1,14 @@
 [
   {
+    "slug": "london-housing-beyond-the-brief",
+    "title": "Beyond the brief: what London’s housing data told me",
+    "excerpt": "After a freelance housing pipeline, I kept going: which London boroughs are affordable, how the market looks, and how geopolitics reaches a London mortgage.",
+    "date": "2026-12-20",
+    "readTime": 7,
+    "tag": "Analytics Engineering",
+    "filterTag": "analytics-engineering"
+  },
+  {
     "slug": "building-the-tfl-travel-app-with-somalis-in-tech",
     "title": "Building the TfL Travel App with Somalis in Tech",
     "excerpt": "How a community data engineering project became a real tool for London students and commuters — and what it taught me about building software that actually helps people.",

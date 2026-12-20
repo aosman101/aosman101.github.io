@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A0F1A" />
+  <script>try{var t=localStorage.getItem('ao_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <title>Beyond the brief: what London’s housing data told me — Adil Osman</title>
+  <meta name="description" content="I built a housing affordability pipeline for a client. Then I kept going: which London boroughs are still within reach, how the market really looks, and how a war in the Middle East reaches a London mortgage." />
+  <meta property="og:title" content="Beyond the brief: what London’s housing data told me" />
+  <meta property="og:description" content="After a freelance housing pipeline, I kept going: which London boroughs are affordable, how the market looks, and how geopolitics reaches a London mortgage." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://aosman101.github.io/posts/london-housing-beyond-the-brief.html" />
+  <meta property="og:image" content="https://aosman101.github.io/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Beyond the brief: what London’s housing data told me" />
+  <meta name="twitter:description" content="After a freelance housing pipeline, I kept going: which London boroughs are affordable, how the market looks, and how geopolitics reaches a London mortgage." />
+  <meta name="twitter:image" content="https://aosman101.github.io/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="Adil Osman portfolio social preview" />
+  <link rel="canonical" href="https://aosman101.github.io/posts/london-housing-beyond-the-brief.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="alternate" type="application/rss+xml" title="Adil Osman — Writing" href="/feed.xml" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../assets/style.css?v=20261220" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://aosman101.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Work",
+        "item": "https://aosman101.github.io/projects.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Beyond the brief: what London’s housing data told me",
+        "item": "https://aosman101.github.io/posts/london-housing-beyond-the-brief.html"
+      }
+    ]
+  }
+  </script>
+  <style>
+    .post-wrap { max-width: 720px; margin: 0 auto; padding: 0 2rem; }
+    .post-header { padding: calc(var(--nav-h) + 3.5rem) 0 3rem; border-bottom: 1px solid var(--border); margin-bottom: 3rem; }
+    .post-back {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: var(--font-mono); font-size: 0.65rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-tertiary); margin-bottom: 2rem;
+      transition: color 0.15s ease;
+    }
+    .post-back:hover { color: var(--accent); }
+    .post-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .post-tag {
+      font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent);
+      background: var(--accent-dim); padding: 0.22rem 0.7rem; border-radius: 100px;
+    }
+    .post-title {
+      font-family: var(--font-display); font-weight: 400;
+      font-size: clamp(1.875rem, 4vw, 2.75rem);
+      line-height: 1.1; letter-spacing: -0.025em;
+      color: var(--text-primary); margin-bottom: 1rem;
+    }
+    .post-title em { font-style: italic; color: var(--accent); }
+    .post-subtitle { font-size: 1.0625rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem; }
+    .post-byline {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      font-family: var(--font-mono); font-size: 0.65rem;
+      letter-spacing: 0.08em; color: var(--text-tertiary);
+    }
+    .post-byline-author { color: var(--text-secondary); }
+    .post-byline-sep { opacity: 0.4; }
+    .post-body { font-size: 1.0625rem; color: var(--text-secondary); line-height: 1.85; }
+    .post-body h2 {
+      font-family: var(--font-display); font-weight: 400;
+      font-size: 1.625rem; letter-spacing: -0.02em;
+      color: var(--text-primary); margin: 3rem 0 1rem;
+      padding-top: 1rem; border-top: 1px solid var(--border);
+    }
+    .post-body h3 { font-size: 1.125rem; font-weight: 600; color: var(--text-primary); margin: 2rem 0 0.75rem; }
+    .post-body p { margin-bottom: 1.4rem; }
+    .post-body strong { color: var(--text-primary); font-weight: 600; }
+    .post-body em { color: var(--accent); font-style: italic; }
+    .post-body a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--accent-mid); text-underline-offset: 3px; }
+    .post-body a:hover { text-decoration-color: var(--accent); }
+    .post-body ul, .post-body ol { padding-left: 1.5rem; margin-bottom: 1.4rem; }
+    .post-body li { margin-bottom: 0.5rem; }
+    .post-body blockquote {
+      border-left: 3px solid var(--accent); padding: 0.75rem 1.25rem; margin: 2rem 0;
+      background: var(--accent-dim); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-style: italic; color: var(--text-secondary);
+    }
+    .post-body code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      padding: 0.15em 0.45em; border-radius: 4px; color: var(--accent);
+    }
+    .post-body pre {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.25rem 1.5rem;
+      overflow-x: auto; margin: 1.75rem 0;
+    }
+    .post-body pre code { background: none; border: none; padding: 0; font-size: 0.875rem; color: var(--text-primary); line-height: 1.7; }
+    .post-body hr { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
+    .callout {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent); border-radius: var(--radius-md);
+      padding: 1.1rem 1.4rem; margin: 2rem 0;
+      font-size: 0.9375rem; color: var(--text-secondary); line-height: 1.7;
+    }
+    .callout strong { color: var(--accent); }
+    .impact-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+      margin: 2rem 0;
+    }
+    .impact-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.25rem; text-align: center;
+    }
+    .impact-num {
+      font-family: var(--font-mono); font-size: 1.75rem; font-weight: 500;
+      color: var(--accent); line-height: 1; margin-bottom: 0.4rem;
+    }
+    .impact-label {
+      font-size: 0.8rem; color: var(--text-tertiary); line-height: 1.4;
+    }
+    .post-reactions { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+    .reactions-label {
+      font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+      display: flex; align-items: center; gap: 0.625rem;
+    }
+    .reactions-label::after { content: ''; display: block; height: 1px; width: 40px; background: var(--accent-mid); }
+    .reactions-heading { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 0.5rem; }
+    .reactions-heading em { font-style: italic; color: var(--accent); }
+    .reactions-sub { font-size: 0.875rem; color: var(--text-tertiary); margin-bottom: 2rem; line-height: 1.6; }
+    .giscus, .giscus-frame { width: 100%; }
+    .reading-progress {
+      position: fixed; top: 0; left: 0; width: 0; height: 3px;
+      background: var(--accent); z-index: 300;
+      transition: width 0.1s linear;
+    }
+    .post-figure { margin: 2.25rem 0; }
+    .post-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-elevated); }
+    .post-figure figcaption { margin-top: 0.7rem; font-size: 0.85rem; line-height: 1.55; color: var(--text-tertiary); }
+    .post-body ol li::marker { color: var(--accent); }
+    @media (max-width: 640px) {
+      .post-header { padding-top: calc(var(--nav-h) + 2.5rem); }
+      .post-body { font-size: 1rem; }
+      .impact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">AO<em>.</em></a>
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a href="../projects.html">Work</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../skills.html">Stack</a></li>
+      <li><a href="../writing.html">Writing</a></li>
+      <li><a href="../cv.html">CV</a></li>
+      <li><a href="../contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="nav-search" aria-label="Search site (Ctrl+K or Cmd+K)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+      <span class="nav-search-kbd">⌘K</span>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+<article>
+  <div class="post-wrap">
+    <header class="post-header">
+      <a href="../writing.html" class="post-back" aria-label="Back to writing">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M12 6.5H1M6 1L0.5 6.5 6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        All writing
+      </a>
+      <div class="post-tags">
+        <span class="post-tag">Analytics Engineering</span>
+        <span class="post-tag">Housing</span>
+        <span class="post-tag">Freelance</span>
+      </div>
+      <h1 class="post-title">Beyond the brief: what London’s <em>housing data</em> told me</h1>
+      <p class="post-subtitle">I built a housing affordability pipeline for a client as a freelancer. When the work was done, I kept going, and built a public report on which London boroughs are still within reach, how the market really looks, and how a war in the Middle East ends up in a London mortgage.</p>
+      <div class="post-byline">
+        <span class="post-byline-author">Adil Osman</span>
+        <span class="post-byline-sep">&middot;</span>
+        <time datetime="2026-12-20">20 Dec 2026</time>
+        <span class="post-byline-sep">&middot;</span>
+        <span>7 min read</span>
+      </div>
+    </header>
+
+    <div class="post-body">
+
+      <p>A home in Kensington and Chelsea costs 23.3 times what the people who live there earn. In Tower Hamlets, it costs 8.8 times. Both numbers break the old rule of thumb that a home should cost four or five years of pay, and both came out of a pipeline I had already handed over.</p>
+
+      <h2>It started as a client brief</h2>
+
+      <p>As a freelancer, I took on a project for a client with a clear goal: turn official housing releases into borough-level affordability metrics they could trust. That meant three sources from two publishers, each on its own release schedule. HM Land Registry's House Price Index supplied prices and sales. The ONS Price Index of Private Rents supplied rents, and the ONS Annual Survey of Hours and Earnings supplied pay.</p>
+
+      <p>I built it the way I build anything people will make decisions from:</p>
+
+      <ul>
+        <li><strong>Python</strong> downloads each release and normalises it into typed, London-only files. Release months and URLs live in config, so a new release is a config change, not a code change.</li>
+        <li><strong>PostgreSQL</strong> holds the raw tables. <strong>dbt</strong> builds staging views and three marts: each borough by month back to 1995, a latest-month snapshot, and a breakdown by property type.</li>
+        <li><strong>57 automated tests</strong>, 41 in dbt and 16 in Python. On every push, CI loads fixture data into a real Postgres container and runs the full <code>dbt build</code>.</li>
+      </ul>
+
+      <p>The plumbing wasn't the hard part. Keeping the numbers honest was. Pay data only covered 2025, so a dbt macro attaches earnings only to months within a year of the survey. A test enforces it, so a 1998 house price is never divided by a 2025 salary. Where the ONS marks a borough's pay estimate as imprecise, that flag travels with every row. Where the ONS withholds it entirely, as it does for the City of London, the London-wide figure is used and marked as a fallback.</p>
+
+      <p>The marts shipped, the Tableau extracts worked, and the brief was done.</p>
+
+      <h2>Why I didn't stop there</h2>
+
+      <p>A pipeline tells you what the numbers are. It doesn't tell you what they mean for someone renting a one-bed in Barking or saving for a deposit in Croydon. I live in London, and after the handover I kept going back to the data.</p>
+
+      <p>So I started a second project in my own time, built on the same open data: a public report called <a href="https://aosman101.github.io/london-housing-analytics/" target="_blank" rel="noopener noreferrer">London housing affordability, explained</a>. It answers 14 plain questions about buying, renting, the market and investment. It has a borough map you can colour by eight measures, a mortgage calculator, and a profile for each of the 33 boroughs. Then I wrote <a href="https://aosman101.github.io/london-housing-analytics/outlook.html" target="_blank" rel="noopener noreferrer">Outlook 2027</a> to ask where it all goes next.</p>
+
+      <figure class="post-figure">
+        <img src="../assets/projects/london-housing/report-homepage.webp" width="1800" height="1003" alt="The London housing affordability report homepage: the headline 'A typical London home costs 11.9 years of a local full-time salary' next to a borough map shaded by price-to-earnings ratio." loading="lazy" decoding="async" />
+        <figcaption>The report I built after the client work: 30 years of data, 33 boroughs and plain answers.</figcaption>
+      </figure>
+
+      <div class="impact-grid">
+        <div class="impact-card"><div class="impact-num">11.9&times;</div><div class="impact-label">A typical London home against local full-time pay</div></div>
+        <div class="impact-card"><div class="impact-num">52%</div><div class="impact-label">Of a median salary goes on rent in the typical borough</div></div>
+        <div class="impact-card"><div class="impact-num">0</div><div class="impact-label">Boroughs where one median earner can buy the average home</div></div>
+      </div>
+
+      <h2>Where London is still within reach</h2>
+
+      <p>Every borough fails the four-to-five-times rule. The question is by how much.</p>
+
+      <p>On price against pay, the most affordable boroughs are Tower Hamlets (8.8&times;), Croydon (8.8&times;) and Newham (9.0&times;), followed by Bexley and Barking and Dagenham. Part of that is the mix of homes: most sales in Tower Hamlets and Newham are flats, which pull the average price down.</p>
+
+      <p>That leads to the most useful finding in the project: <strong>what you buy matters more than where you buy.</strong> Across boroughs, the median flat costs 8.4 times local pay. A terraced house costs 13.3 times, and a detached house 26.7 times. Flats cost less than ten times pay in 25 of the 33 boroughs, and they're cheapest against pay in Havering and Bexley (5.5&times;) and Croydon (5.7&times;).</p>
+
+      <p>The mortgage calculator makes this concrete. Lenders usually cap borrowing at about 4.5 times income. At that limit, a single median earner can't reach the average home in any borough, even with a 10% deposit. Two median earners can reach the average home in 6 boroughs and the average flat in 25.</p>
+
+      <p>The deposit is a wall of its own. A 10% deposit costs between 10.5 and 28 months of gross pay. Saving 15% of your salary, that's 6 to 16 years.</p>
+
+      <p>Renting is no way out. Rent takes between 39% and 83% of median full-time pay, and every borough with rent data is above the usual 30% ceiling. Bromley (39%), Havering (41%) and Croydon (42%) are the least stretched. Kensington and Chelsea (83%) and Westminster (72%) are the most.</p>
+
+      <figure class="post-figure">
+        <img src="../assets/projects/london-housing/affordability-map.webp" width="1800" height="1500" alt="Map of London boroughs shaded by house price as a multiple of local pay in February 2026. Kensington and Chelsea is darkest at 23.3 times; outer east and south London are lightest." loading="lazy" decoding="async" />
+        <figcaption>House price as a multiple of residents' pay, February 2026. The outer east and south are the most affordable.</figcaption>
+      </figure>
+
+      <h2>How the market actually looks</h2>
+
+      <p>The big story isn't a crash. It's a slow, quiet correction.</p>
+
+      <ul>
+        <li><strong>Prices are falling against pay.</strong> In the year to February 2026, the median borough's average price fell 1.9% while pay rose 3.6%. Prime central London is far below its peak: Westminster is down 28.8% and Kensington and Chelsea 26%.</li>
+        <li><strong>Outer London has been winning for a decade.</strong> From 2015 to 2025, Inner London prices grew 0.9% a year, against 2.8% in Outer London.</li>
+        <li><strong>Rents have beaten prices everywhere.</strong> Since 2015, the median borough's rent is up 47.5% and its average price 31.7%. In Barking and Dagenham, rents rose 75%.</li>
+        <li><strong>The market is quiet, and sales move first.</strong> London recorded 77,988 sales in 2025, less than half the 173,993 recorded in 2002. A change in sales is a much better guide to next year's prices (r&nbsp;=&nbsp;0.53) than to this year's (r&nbsp;=&nbsp;0.17).</li>
+      </ul>
+
+      <p>Rents had been cooling too. Annual rent growth in Inner London peaked at 11.2% in January 2025 and fell to 1.8% by February 2026. For the first time in years, that was slower than pay growth. Then the world moved.</p>
+
+      <figure class="post-figure">
+        <img src="../assets/projects/london-housing/rent-vs-price-growth.webp" width="1800" height="1350" alt="Scatter chart of rent growth against house price growth since 2015 for each London borough. Every borough sits above the diagonal, meaning rents grew faster than prices." loading="lazy" decoding="async" />
+        <figcaption>Since 2015, rents have grown faster than house prices in every borough with rent data.</figcaption>
+      </figure>
+
+      <h2>Then the world moved</h2>
+
+      <p>My data ends in February 2026. A month later, after US and Israeli strikes on Iran, shipping through the Strait of Hormuz stopped. For the outlook, I traced that shock all the way to a London mortgage:</p>
+
+      <ol>
+        <li>Oil and gas prices jumped, and Brent crude passed $100 a barrel in October.</li>
+        <li>Inflation rose to 3.6%, and the Bank of England expects about 5% by mid-2027.</li>
+        <li>On 5 November, the Bank raised its rate to 4%, the first rise since 2023.</li>
+        <li>The average two-year fixed mortgage rose from 4.83% in January to 5.95% in November. At the same monthly payment, that alone cuts what a buyer can borrow by about 12%.</li>
+      </ol>
+
+      <p>The same shock hits renters from the other side. London's median gross rental yield is 4.3%, while borrowing costs about 6%. A landlord with a mortgage now pays more in interest than the property earns in rent, before any other costs. Add the Renters' Rights Act, which ended no-fault evictions in May 2026, and higher tax on rental income from April 2027, and smaller landlords are selling up. With fewer homes to rent and would-be buyers renting for longer, rent growth picked up again to about 3.5% by September 2026.</p>
+
+      <p>US tariffs matter less directly, because London runs mostly on services and most UK goods still face a 10% tariff. The bigger exposure is prime central London, where demand follows global wealth and sentiment. From 2028 it also faces a new council tax surcharge on homes worth &pound;2m or more.</p>
+
+      <p>Politics changed too. A new Prime Minister and Chancellor took office in July 2026. Their first Budget, in October, left stamp duty alone, raised taxes on landlords and added an equity loan for first-time buyers of new-build homes.</p>
+
+      <p>I set out three scenarios for 2027. In the central case, oil settles at $80&ndash;95, mortgage rates stay at 5.5&ndash;6%, and London prices fall about 3.5%. If Hormuz stays shut and oil goes back above $110, prices could fall 6&ndash;8%. A quick de-escalation would leave them flat. In all three, pay is expected to keep growing by about 3&ndash;4% a year. As long as prices grow more slowly than that, buying gets slightly more affordable each year. The pressure is building in renting.</p>
+
+      <h2>What I took from it</h2>
+
+      <p><strong>Delivering the brief doesn't settle the question.</strong> The client got a tested pipeline. The second project is where I learned what the numbers meant, and it changed how I design. Before I build a mart now, I ask what someone will decide with it.</p>
+
+      <p><strong>Show the uncertainty.</strong> Borough pay comes from a sample survey. Camden's pay rose 19.1% in a single year, which makes it look like the borough with the least rental pressure. It almost certainly isn't. The report flags estimates like that instead of presenting them as fact. That honesty is worth more to a reader than another chart.</p>
+
+      <p><strong>Data has a date on it.</strong> My dataset stops in February 2026, and by November an energy shock had changed the outlook. Good analysis says where its data ends and what has happened since.</p>
+
+      <hr />
+
+      <p>Read the report, <a href="https://aosman101.github.io/london-housing-analytics/" target="_blank" rel="noopener noreferrer">London housing affordability, explained</a>, and the <a href="https://aosman101.github.io/london-housing-analytics/outlook.html" target="_blank" rel="noopener noreferrer">2027 outlook</a>. The code is on GitHub at <a href="https://github.com/aosman101/london-housing-analytics" target="_blank" rel="noopener noreferrer">aosman101/london-housing-analytics</a>. Find your borough on the map. Does it match what you pay? Tell me in the comments below or on <a href="https://www.linkedin.com/in/adil-osman-303185297/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+
+      <div class="callout">
+        <strong>About the numbers.</strong> Borough figures use HM Land Registry and ONS data to February 2026, with earnings from ASHE 2025. They are trend indicators, not exact values. Economic and policy context reflects what was published by 24 November 2026, and the scenarios are illustrations, not forecasts. None of this is financial advice.
+      </div>
+
+    </div>
+
+    <div class="post-reactions">
+      <div class="reactions-label" aria-hidden="true">Discussion</div>
+      <h2 class="reactions-heading">Reactions &amp; <em>comments</em>.</h2>
+      <p class="reactions-sub">React with an emoji or leave the first comment — giscus will create the GitHub Discussion automatically on first interaction. A free GitHub account is all you need.</p>
+
+      <script src="https://giscus.app/client.js"
+        data-repo="aosman101/aosman101.github.io"
+        data-repo-id="R_kgDORvxkjA"
+        data-category="Announcements"
+        data-category-id="DIC_kwDORvxkjM4C5MN8"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+      </script>
+    </div>
+
+  </div>
+</article>
+
+</main>
+
+<footer role="contentinfo" style="margin-top:5rem">
+  <div class="wrap">
+    <div class="foot-grid" style="grid-template-columns:2fr 1fr">
+      <div class="foot-brand">
+        <a href="../index.html" class="foot-logo">AO<em>.</em></a>
+        <p class="foot-tagline">Data Engineer &amp; Analytics Engineer building reliable pipelines and analytics-ready data systems in London.</p>
+      </div>
+      <div class="foot-nav-col">
+        <div class="foot-col-title">Navigation</div>
+        <a href="../projects.html">Work</a><a href="../about.html">About</a><a href="../skills.html">Stack</a><a href="../writing.html">Writing</a><a href="../cv.html">CV</a><a href="../contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p class="foot-copy">&copy; 2026 <span>Adil Osman</span> &nbsp;·&nbsp; London, UK</p>
+      <p class="foot-built"><a href="https://github.com/aosman101/aosman101.github.io" target="_blank" rel="noopener noreferrer">View site source</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/script.js?v=20261220"></script>
+<script>
+(function(){var bar=document.getElementById('readingProgress');if(!bar)return;window.addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=h>0?(window.scrollY/h*100)+'%':'0%';},{passive:true});})();
+</script>
+</body>
+</html>

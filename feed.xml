@@ -7,6 +7,14 @@
   <description>Notes on data engineering, analytics engineering, and community tech from Adil Osman.</description>
   <language>en-gb</language>
   <item>
+    <title>Beyond the brief: what London’s housing data told me</title>
+    <link>https://aosman101.github.io/posts/london-housing-beyond-the-brief.html</link>
+    <guid isPermaLink="true">https://aosman101.github.io/posts/london-housing-beyond-the-brief.html</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Analytics Engineering</category>
+    <description>After a freelance housing pipeline, I kept going: which London boroughs are affordable, how the market looks, and how geopolitics reaches a London mortgage.</description>
+  </item>
+  <item>
     <title>Building the TfL Travel App with Somalis in Tech</title>
     <link>https://aosman101.github.io/posts/building-the-tfl-travel-app-with-somalis-in-tech.html</link>
     <guid isPermaLink="true">https://aosman101.github.io/posts/building-the-tfl-travel-app-with-somalis-in-tech.html</guid>

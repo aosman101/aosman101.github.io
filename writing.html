@@ -288,18 +288,24 @@
 
     <!-- Cover story (newest post) — populated dynamically -->
     <div id="coverStory" class="reveal">
-      <a href="posts/building-the-tfl-travel-app-with-somalis-in-tech.html" class="cover-story" data-tags="community">
-        <div class="cover-eyebrow"><span class="cover-num">№ 01</span><span aria-hidden="true">·</span><span>Cover Story</span><span aria-hidden="true">·</span><span class="cover-tag">Community</span></div>
-        <h3 class="cover-title">Building the TfL Travel App with <em>Somalis in Tech</em></h3>
-        <p class="cover-excerpt">How a community data engineering project became a real tool for London students and commuters — and what it taught me about building software that actually helps people.</p>
-        <div class="cover-meta"><span>9 Apr 2026</span><span class="cover-meta-dot" aria-hidden="true"></span><span>12 min read</span><span class="cover-meta-dot" aria-hidden="true"></span><span>Community</span><span class="cover-read">Read story <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 6.5h11M7 1l5.5 5.5L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <a href="posts/london-housing-beyond-the-brief.html" class="cover-story" data-tags="analytics-engineering">
+        <div class="cover-eyebrow"><span class="cover-num">№ 01</span><span aria-hidden="true">·</span><span>Cover Story</span><span aria-hidden="true">·</span><span class="cover-tag">Analytics Engineering</span></div>
+        <h3 class="cover-title">Beyond the brief: what London’s <em>housing data</em> told me</h3>
+        <p class="cover-excerpt">After a freelance housing pipeline, I kept going: which London boroughs are affordable, how the market looks, and how geopolitics reaches a London mortgage.</p>
+        <div class="cover-meta"><span>20 Dec 2026</span><span class="cover-meta-dot" aria-hidden="true"></span><span>7 min read</span><span class="cover-meta-dot" aria-hidden="true"></span><span>Analytics Engineering</span><span class="cover-read">Read story <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 6.5h11M7 1l5.5 5.5L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       </a>
     </div>
 
     <!-- Remaining articles grid -->
     <div class="articles-grid" id="articlesGrid">
+      <a href="posts/building-the-tfl-travel-app-with-somalis-in-tech.html" class="article-card reveal" data-tags="community">
+        <div class="article-meta"><span class="article-num">№ 02</span><span class="article-tag">Community</span><span class="article-date">9 Apr 2026</span><span class="article-readtime">&middot; 12 min read</span></div>
+        <h3 class="article-title">Building the TfL Travel App with Somalis in Tech</h3>
+        <p class="article-excerpt">How a community data engineering project became a real tool for London students and commuters — and what it taught me about building software that actually helps people.</p>
+        <div class="article-footer"><span class="article-read-link">Read post <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 6.5h11M7 1l5.5 5.5L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
       <a href="posts/building-a-tfl-realtime-lakehouse.html" class="article-card reveal" data-tags="data-engineering">
-        <div class="article-meta"><span class="article-num">№ 02</span><span class="article-tag">Data Engineering</span><span class="article-date">24 Mar 2026</span><span class="article-readtime">&middot; 8 min read</span></div>
+        <div class="article-meta"><span class="article-num">№ 03</span><span class="article-tag">Data Engineering</span><span class="article-date">24 Mar 2026</span><span class="article-readtime">&middot; 8 min read</span></div>
         <h3 class="article-title">Building a Real-Time TfL Lakehouse from Scratch</h3>
         <p class="article-excerpt">How I designed and built a production-style streaming data lakehouse using the TfL Unified API — covering Airflow orchestration, DuckDB, dbt transformations, Great Expectations validation, and OpenLineage lineage tracking. Built as a teaching tool for Somalis in Tech, helping students and users understand real-world pipeline design.</p>
         <div class="article-footer"><span class="article-read-link">Read post <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 6.5h11M7 1l5.5 5.5L7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -368,7 +374,7 @@
   </div>
 </footer>
 
-<script src="assets/script.js?v=20261214"></script>
+<script src="assets/script.js?v=20261220"></script>
 <script>
   (function () {
   // ─────────────────────────────────────────────────────────────
@@ -391,6 +397,16 @@
   //     search engines and visitors without JavaScript can find it.
   // ─────────────────────────────────────────────────────────────
   const POSTS = [
+    {
+      slug: "london-housing-beyond-the-brief",
+      title: "Beyond the brief: what London’s housing data told me",
+      titleHtml: "Beyond the brief: what London’s <em>housing data</em> told me",
+      excerpt: "After a freelance housing pipeline, I kept going: which London boroughs are affordable, how the market looks, and how geopolitics reaches a London mortgage.",
+      date: "2026-12-20",
+      readTime: 7,
+      tag: "Analytics Engineering",
+      filterTag: "analytics-engineering"
+    },
     {
       slug: "building-the-tfl-travel-app-with-somalis-in-tech",
       title: "Building the TfL Travel App with Somalis in Tech",
