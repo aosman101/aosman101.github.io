@@ -63,6 +63,7 @@
     /* ── Hero ── */
     #hero {
       min-height: 100vh;
+      padding: 0; /* the global section padding doubled up with .hero-content's */
       display: flex;
       align-items: center;
       position: relative;
@@ -92,7 +93,7 @@
       background: radial-gradient(ellipse, rgba(var(--accent-rgb),0.05) 0%, transparent 70%);
       pointer-events: none;
     }
-    .hero-content { position: relative; z-index: 1; padding: calc(var(--nav-h) + 5rem) 0 6rem; }
+    .hero-content { position: relative; z-index: 1; padding: calc(var(--nav-h) + 3.5rem) 0 4.5rem; }
     .hero-status {
       display: inline-flex; align-items: center; gap: 0.65rem;
       font-family: var(--font-mono); font-size: 0.65rem; font-weight: 500;
@@ -134,7 +135,7 @@
     .hero-actions { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 1s var(--ease-out) 0.55s forwards; }
     .hero-meta {
       display: flex; align-items: center; gap: 2.25rem; flex-wrap: wrap;
-      margin-top: 4.5rem; padding-top: 2rem; border-top: 1px solid var(--border);
+      margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid var(--border);
       opacity: 0; animation: fadeUp 1s var(--ease-out) 0.7s forwards;
     }
     .hero-meta-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--text-tertiary); }
@@ -148,7 +149,7 @@
     .scroll-hint-line { width: 1px; height: 56px; background: linear-gradient(to bottom, var(--accent-mid), transparent); animation: scrollDrop 2.5s ease-in-out infinite; }
     @keyframes scrollDrop {0%{transform:scaleY(0);transform-origin:top;opacity:1;}45%{transform:scaleY(1);transform-origin:top;opacity:1;}55%{transform:scaleY(1);transform-origin:bottom;opacity:1;}100%{transform:scaleY(0);transform-origin:bottom;opacity:0;}}
 
-    /* ── Hero pipeline playground ── */
+    /* ── Hero pipeline playground: "Try to break my pipeline" ── */
     .playground {
       background: var(--bg-deep);
       border: 1px solid var(--border);
@@ -157,76 +158,92 @@
       box-shadow: 0 32px 80px rgba(0,0,0,0.45), 0 0 0 1px rgba(var(--accent-rgb),0.04);
       opacity: 0; animation: fadeUp 1s var(--ease-out) 0.8s forwards;
       color: var(--text-secondary);
-      --ok: #4ADE80;
+      --ok: #4ADE80; --ok-dim: rgba(74,222,128,0.10); --ok-mid: rgba(74,222,128,0.42);
+      --warn: #FBBF24; --warn-dim: rgba(251,191,36,0.10);
     }
-    .pg-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
-      padding: 0.7rem 0.8rem;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-surface);
+    .pg-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.3rem 1rem; flex-wrap: wrap;
+      padding: 0.7rem 1.1rem; border-bottom: 1px solid var(--border); background: var(--bg-surface);
     }
-    .pg-tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; }
-    .pg-tab {
-      font-family: var(--font-body); font-size: 0.8rem; font-weight: 500;
-      color: var(--text-tertiary); background: transparent;
-      border: 1px solid transparent; border-radius: 100px;
-      padding: 0.35rem 0.8rem; min-height: 32px;
+    .pg-title { font-size: 0.95rem; font-weight: 500; color: var(--text-primary); }
+    .pg-sim { font-size: 0.72rem; color: var(--text-muted); border: 1px solid var(--border); border-radius: 100px; padding: 0.15rem 0.6rem; white-space: nowrap; }
+
+    /* track: five stages on one pipe, records travel along it */
+    .pg-track { position: relative; margin: 1rem 1.1rem 0; }
+    .pg-nodes { list-style: none; display: flex; position: relative; }
+    .pg-nodes::before {
+      content: ''; position: absolute; left: 10%; right: 10%; top: 20px; height: 2px; margin-top: -1px;
+      background: linear-gradient(to right, var(--border), var(--border-hover), var(--border)); border-radius: 2px;
+    }
+    .pg-n { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; z-index: 2; cursor: default; }
+    .pg-box {
+      width: 40px; height: 40px; border-radius: 11px; margin-bottom: 0.45rem;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-tertiary);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+    }
+    .pg-box .tool-logo { width: 20px; height: 20px; }
+    .pg-box svg:not(.tool-logo) { width: 18px; height: 18px; }
+    .pg-mono { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; }
+    .pg-n-name { font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); line-height: 1.25; }
+    .pg-n-tool { font-size: 0.68rem; color: var(--text-muted); line-height: 1.3; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pg-n.is-hit .pg-box { border-color: var(--accent-cool); color: var(--accent-cool); box-shadow: 0 0 0 4px var(--accent-cool-dim); }
+    .pg-n.is-done .pg-box { border-color: var(--ok-mid); color: var(--text-primary); }
+    .pg-n.is-catch .pg-box { border-color: var(--error); color: var(--error); box-shadow: 0 0 0 5px var(--error-dim); animation: pgCatch 0.45s var(--ease-out); }
+    .pg-n.is-catch .pg-n-name { color: var(--error); }
+    .pg-n.is-merge .pg-box { border-color: var(--warn); box-shadow: 0 0 0 5px var(--warn-dim); animation: pgCatch 0.45s var(--ease-out); }
+    .pg-n.is-merge .pg-n-name { color: var(--warn); }
+    @keyframes pgCatch { 0% { transform: scale(1); } 35% { transform: scale(1.14); } 100% { transform: scale(1); } }
+
+    .pg-tray {
+      position: relative; height: 32px; margin-top: 0.7rem;
+      display: flex; align-items: center; padding: 0 0.75rem;
+      border: 1px dashed var(--border-hover); border-radius: var(--radius-md);
+      font-size: 0.72rem; color: var(--text-muted);
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+    .pg-tray.has-tag .pg-tray-label { opacity: 0; }
+    .playground.is-failed .pg-tray { border-color: var(--error-mid); background: var(--error-dim); }
+    .playground.is-handled .pg-tray { border-color: rgba(251,191,36,0.35); background: var(--warn-dim); }
+    .pg-tag { position: absolute; top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: 0.68rem; color: var(--error); white-space: nowrap; animation: pgFade 0.3s ease; }
+    .pg-tag.is-merge { color: var(--warn); }
+    @keyframes pgFade { from { opacity: 0; } }
+
+    .pg-packets { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+    .pg-dot {
+      position: absolute; left: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+      background: var(--accent-cool); box-shadow: 0 0 10px rgba(var(--accent-cool-rgb),0.7);
+    }
+    .pg-dot.is-ambient { background: var(--text-muted); box-shadow: none; opacity: 0.45; }
+    .pg-dot.is-bad {
+      width: 12px; height: 12px; margin: -6px 0 0 -6px; z-index: 3;
+      background: var(--error); box-shadow: 0 0 0 4px var(--error-dim), 0 0 14px rgba(248,113,113,0.7);
+    }
+
+    /* picker */
+    .pg-pick { padding: 0.95rem 1.1rem 0; }
+    .pg-pick-label { font-size: 0.8rem; color: var(--text-tertiary); margin-bottom: 0.45rem; }
+    .pg-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pg-chip {
+      font-family: var(--font-body); font-size: 0.78rem; font-weight: 500;
+      color: var(--text-secondary); background: var(--bg-surface);
+      border: 1px solid var(--border); border-radius: 100px;
+      padding: 0.3rem 0.75rem; min-height: 32px;
       transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .pg-tab:hover { color: var(--text-primary); }
-    .pg-tab[aria-pressed="true"] { color: var(--accent); background: var(--accent-dim); border-color: var(--accent-mid); }
-    .pg-sim { font-size: 0.74rem; color: var(--text-muted); }
-    .pg-stages { list-style: none; padding: 0.9rem 0.8rem 0.5rem; position: relative; }
-    .pg-stages li { position: relative; }
-    /* connector between stage nodes */
-    .pg-stages li:not(:last-child)::after {
-      content: ''; position: absolute; left: calc(0.6rem + 17px); top: 44px; bottom: -8px; width: 1px;
-      background: var(--border); transition: background 0.4s ease;
+    .pg-chip:hover { border-color: var(--border-hover); color: var(--text-primary); }
+    .pg-chip[aria-pressed="true"] { color: var(--error); border-color: var(--error-mid); background: var(--error-dim); }
+    .pg-chip.is-clean[aria-pressed="true"] { color: var(--ok); border-color: var(--ok-mid); background: var(--ok-dim); }
+    .pg-chip.is-tried::after { content: ' \2713'; color: var(--ok); }
+    .pg-record {
+      margin-top: 0.55rem; padding: 0.45rem 0.7rem;
+      font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.6; color: var(--text-tertiary);
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      overflow-wrap: anywhere;
     }
-    .pg-stages li:has(.is-done):not(:last-child)::after { background: var(--ok); opacity: 0.55; }
-    .pg-stage {
-      display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 0.85rem;
-      width: 100%; text-align: left;
-      background: transparent; border: 1px solid transparent; border-radius: var(--radius-md);
-      padding: 0.5rem 0.6rem; color: inherit;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-    .pg-stage:hover, .pg-stage.is-picked { background: var(--bg-surface); border-color: var(--border); }
-    .pg-node {
-      width: 36px; height: 36px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--bg-elevated); border: 1px solid var(--border);
-      color: var(--text-muted); position: relative; z-index: 1;
-      transition: border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
-    }
-    .pg-node .tool-logo { width: 18px; height: 18px; transition: filter 0.3s ease, opacity 0.3s ease; }
-    .playground .pg-stage:not(.is-done) svg.tool-logo { color: inherit; }
-    .playground .pg-stage:not(.is-done) img.tool-logo { filter: grayscale(1); opacity: 0.55; }
-    .pg-mono { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.02em; }
-    .pg-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
-    .pg-name { font-size: 0.9rem; font-weight: 500; color: var(--text-primary); }
-    .pg-tool { font-size: 0.76rem; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pg-status { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); text-align: right; white-space: nowrap; }
-    .pg-stage.is-idle .pg-text, .pg-stage.is-skipped .pg-text { opacity: 0.55; }
-    .pg-stage.is-running .pg-node { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 4px var(--accent-dim); animation: pgPulse 0.9s ease-in-out infinite; }
-    .pg-stage.is-running .pg-status { color: var(--accent); }
-    .pg-stage.is-done .pg-node { border-color: rgba(74,222,128,0.45); color: var(--text-primary); }
-    .pg-stage.is-done .pg-status { color: var(--ok); }
-    .pg-stage.is-done .pg-status::before { content: '✓ '; }
-    .pg-stage.is-fail .pg-node { border-color: var(--error); color: var(--error); box-shadow: 0 0 0 4px var(--error-dim); }
-    .pg-stage.is-fail .pg-status { color: var(--error); }
-    .pg-stage.is-fail .pg-status::before { content: '✕ '; }
-    @keyframes pgPulse { 50% { box-shadow: 0 0 0 7px transparent; } }
-    .pg-detail {
-      margin: 0.25rem 0.8rem 0; padding: 0.75rem 0.9rem;
-      min-height: 4.1rem;
-      font-size: 0.84rem; line-height: 1.55; color: var(--text-secondary);
-      background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md);
-      border-left: 2px solid var(--border-hover);
-    }
-    .pg-detail.is-ok { border-left-color: var(--ok); color: var(--text-primary); }
-    .pg-detail.is-fail { border-left-color: var(--error); color: var(--text-primary); }
-    .pg-controls { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; flex-wrap: wrap; padding: 0.9rem 0.8rem 0.6rem; }
+    .pg-record mark { background: var(--error-dim); color: var(--error); border-radius: 3px; padding: 0.05em 0.25em; box-shadow: inset 0 0 0 1px var(--error-mid); }
+
+    .pg-controls { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; flex-wrap: wrap; padding: 0.75rem 1.1rem 0; }
     .pg-run {
       display: inline-flex; align-items: center; gap: 0.5rem;
       background: var(--accent); color: var(--bg); border: none; border-radius: var(--radius-sm);
@@ -236,17 +253,41 @@
     .pg-run:hover:not(:disabled) { transform: translateY(-1px); }
     .pg-run:disabled { opacity: 0.6; cursor: default; }
     .pg-run svg { width: 11px; height: 11px; }
-    .pg-bad { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; color: var(--text-secondary); cursor: pointer; min-height: 40px; }
-    .pg-bad input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-    .pg-switch { width: 34px; height: 20px; border-radius: 100px; background: var(--bg-elevated); border: 1px solid var(--border-hover); position: relative; flex: none; transition: background 0.2s ease, border-color 0.2s ease; }
-    .pg-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--text-tertiary); transition: transform 0.2s var(--ease-out), background 0.2s ease; }
-    .pg-bad input:checked + .pg-switch { background: var(--error-dim); border-color: var(--error); }
-    .pg-bad input:checked + .pg-switch::after { transform: translateX(14px); background: var(--error); }
-    .pg-bad input:focus-visible + .pg-switch { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .pg-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; flex-wrap: wrap; padding: 0 0.8rem 0.9rem; }
+    .pg-score { display: flex; gap: 0.9rem; font-size: 0.76rem; color: var(--text-tertiary); white-space: nowrap; }
+    .pg-score b { font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .pg-score .pg-zero { color: var(--ok); }
+
+    .pg-detail {
+      margin: 0.75rem 1.1rem 0; padding: 0.6rem 0.85rem; min-height: 3.85rem;
+      font-size: 0.84rem; line-height: 1.55; color: var(--text-secondary);
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      border-left: 2px solid var(--border-hover);
+    }
+    .pg-detail.is-ok { border-left-color: var(--ok); color: var(--text-primary); }
+    .pg-detail.is-fail { border-left-color: var(--error); color: var(--text-primary); }
+    .pg-detail.is-warn { border-left-color: var(--warn); color: var(--text-primary); }
+
+    .pg-log {
+      list-style: none; margin: 0.6rem 1.1rem 0; padding: 0.55rem 0.75rem; height: 5.5rem; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 1.5rem); mask-image: linear-gradient(to bottom, transparent 0, #000 1.5rem);
+      font-family: var(--font-mono); font-size: 0.68rem; line-height: 1.6; color: var(--text-tertiary);
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    }
+    .pg-log li { display: grid; grid-template-columns: auto 4.6rem minmax(0, 1fr); gap: 0.6rem; animation: pgFade 0.25s ease; }
+    .pg-log-t { color: var(--text-muted); opacity: 0.75; }
+    .pg-log-s { color: var(--accent-cool); }
+    .pg-log-m { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pg-log li.is-muted .pg-log-m { color: var(--text-muted); }
+    .pg-log li.is-ok .pg-log-m { color: var(--ok); }
+    .pg-log li.is-fail .pg-log-m { color: var(--error); }
+    .pg-log li.is-warn .pg-log-m { color: var(--warn); }
+
+    .pg-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; flex-wrap: wrap; padding: 0.35rem 1.1rem 0.6rem; }
     .pg-link { font-size: 0.78rem; color: var(--text-tertiary); text-decoration: underline; text-decoration-color: var(--border-hover); text-underline-offset: 3px; display: inline-block; padding: 0.35rem 0; }
     .pg-link:hover { color: var(--accent); }
-    @media (prefers-reduced-motion: reduce) { .pg-stage.is-running .pg-node { animation: none; } }
+    .playground:not(.is-ready) .pg-pick, .playground:not(.is-ready) .pg-controls, .playground:not(.is-ready) .pg-log, .playground:not(.is-ready) .pg-score { display: none; }
+    @media (prefers-reduced-motion: reduce) { .pg-n .pg-box, .pg-tag, .pg-log li { animation: none !important; } }
 
     /* ── About teaser ── */
     .about-teaser-grid { display: grid; grid-template-columns: 240px 1fr; gap: 5rem; align-items: center; }
@@ -331,8 +372,16 @@
       .sx-grid { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 0.45rem; }
       .sx-tile { min-height: 78px; padding: 0.7rem 0.25rem; }
       .sx-label { font-size: 0.68rem; }
-      .pg-status { font-size: 0.62rem; }
-      .pg-stage { gap: 0.65rem; }
+      .pg-head, .pg-pick, .pg-controls, .pg-foot { padding-left: 0.9rem; padding-right: 0.9rem; }
+      .pg-track, .pg-detail, .pg-log { margin-left: 0.9rem; margin-right: 0.9rem; }
+      .pg-box { width: 36px; height: 36px; }
+      .pg-nodes::before { top: 18px; }
+      .pg-n-tool { font-size: 0.62rem; }
+      .pg-tray-label { font-size: 0.66rem; }
+      .pg-log li { grid-template-columns: 3.7rem minmax(0, 1fr); gap: 0.5rem; }
+      .pg-log-m { white-space: normal; overflow-wrap: anywhere; }
+      .pg-log { height: 6.4rem; }
+      .pg-log-t { display: none; }
     }
   </style>
 </head>
@@ -385,17 +434,27 @@
             <a href="cv.html" class="btn-link">View CV <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 6.5h11M7 1l5.5 5.5L7 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
-        <div class="playground force-dark" id="playground" role="group" aria-label="Pipeline playground: a simulated run of one of my projects">
-          <div class="pg-top">
-            <div class="pg-tabs" role="group" aria-label="Choose a pipeline"></div>
+        <div class="playground force-dark" id="playground" role="group" aria-labelledby="pgTitle">
+          <div class="pg-head">
+            <p class="pg-title" id="pgTitle">Try to break my pipeline</p>
+            <p class="pg-score"><span>Tried <b class="pg-tried">0</b> of <span class="pg-total">5</span></span><span>Got through <b class="pg-zero">0</b></span></p>
           </div>
-          <ol class="pg-stages" aria-label="Pipeline stages"></ol>
-          <p class="pg-detail" aria-live="polite">A pipeline you can run: ingest, land, transform, validate and trace. Turn on JavaScript to try it.</p>
+          <div class="pg-track">
+            <ol class="pg-nodes" aria-label="Pipeline stages: Capture, Stream, Load, Model, Serve"></ol>
+            <div class="pg-tray"><span class="pg-tray-label">Quarantine: rows that fail a check wait here</span></div>
+            <div class="pg-packets" aria-hidden="true"></div>
+          </div>
+          <div class="pg-pick">
+            <p class="pg-pick-label" id="pgPickLabel">Slip one bad record into the next batch of orders</p>
+            <div class="pg-chips" role="group" aria-labelledby="pgPickLabel"></div>
+            <p class="pg-record" aria-label="The record you are sending"></p>
+          </div>
           <div class="pg-controls">
-            <button type="button" class="pg-run"><svg viewBox="0 0 11 11" fill="currentColor" aria-hidden="true"><path d="M2 1l8 4.5L2 10z"/></svg><span>Run pipeline</span></button>
-            <label class="pg-bad"><input type="checkbox" /><span class="pg-switch" aria-hidden="true"></span>Send a bad batch</label>
+            <button type="button" class="pg-run" disabled><svg viewBox="0 0 11 11" fill="currentColor" aria-hidden="true"><path d="M2 1l8 4.5L2 10z"/></svg><span>Send the batch</span></button>
           </div>
-          <div class="pg-foot"><a class="pg-link" href="projects.html#tfl-lakehouse">Read about TfL Real-Time Lakehouse</a><span class="pg-sim">Simulated run</span></div>
+          <p class="pg-detail" aria-live="polite">A change-data-capture pipeline you can try to break: capture, stream, load, model and serve. Turn on JavaScript to play.</p>
+          <ol class="pg-log" role="log" aria-label="Run log"></ol>
+          <div class="pg-foot"><a class="pg-link" href="projects.html#streamshop-cdc">Modelled on my StreamShop CDC project</a><span class="pg-sim" title="Counts and timings are illustrative">Simulation</span></div>
         </div>
       </div>
       <div class="hero-meta">
@@ -737,6 +796,6 @@
 </footer>
 
 <script src="assets/script.js?v=20261214"></script>
-<script src="assets/home.js?v=20261214b"></script>
+<script src="assets/home.js?v=20261220"></script>
 </body>
 </html>
