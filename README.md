@@ -25,7 +25,7 @@ This repository hosts the live source for [aosman101.github.io](https://aosman10
 - Plain `HTML`, `CSS`, and vanilla `JavaScript`
 - Shared styling in `assets/style.css`
 - Shared behaviour in `assets/script.js` (including tool logos on badges, drawn from `assets/logos.svg`)
-- Homepage pipeline playground and stack explorer in `assets/home.js`
+- Homepage London home affordability tool and stack explorer in `assets/home.js`
 - Static pages served directly from the repository root
 - GitHub Pages hosting at `https://aosman101.github.io/`
 

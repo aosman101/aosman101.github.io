@@ -25,7 +25,7 @@
   <link rel="canonical" href="https://aosman101.github.io/cv.html" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/style.css?v=20261220" />
+  <link rel="stylesheet" href="assets/style.css?v=20261226" />
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
   <script type="application/ld+json">
   {
@@ -33,7 +33,7 @@
     "@type": "ProfilePage",
     "url": "https://aosman101.github.io/cv.html",
     "name": "CV — Adil Osman",
-    "dateModified": "2026-11-10",
+    "dateModified": "2026-12-26",
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -236,22 +236,11 @@
 
         <div class="cv-block reveal">
           <h2 class="section-label" id="cv-summary">Profile</h2>
-          <p class="cv-summary">Data Engineer with nearly three years of experience building <strong>production-grade ETL/ELT pipelines, real-time streaming and CDC systems, and analytics models</strong> with Python, SQL, dbt, Apache Airflow, and BigQuery. Most recently delivered 10+ end-to-end data platforms as a freelance consultant, cutting cloud warehouse query costs by ~40% and raising automated data quality test coverage to 95%+. Earlier roles delivered 99% SLA adherence, an 8x improvement in data freshness, and a 38% reduction in analysis cycle time. Hands-on with Kafka-compatible streaming (Redpanda), CDC (Debezium), and OLAP (ClickHouse), AWS, Snowflake, and Terraform, with exposure to Databricks/PySpark and Delta Lake. Built most of this skill set while studying and working at the same time: a part-time First Class BSc alongside full-time data roles. Known for observable, well-documented data systems that technical and non-technical stakeholders can rely on.</p>
+          <p class="cv-summary">Data Engineer with nearly three years of experience building <strong>batch, streaming and CDC pipelines</strong> and the dbt models on top of them. As a freelancer I delivered <strong>10+ client data platforms</strong> and cut BigQuery query costs by ~40%. Before that I took data freshness at Somalis in Tech from 6 hours to 45 minutes, while finishing a part-time <strong>First Class BSc</strong>.</p>
         </div>
 
         <div class="cv-block">
           <h2 class="section-label reveal" id="cv-experience">Experience</h2>
-
-          <div class="cv-role reveal">
-            <div class="cv-role-head">
-              <h3 class="cv-role-title">Professional Development</h3>
-              <span class="cv-role-period">Current</span>
-            </div>
-            <div class="cv-role-org">Self-directed · London, UK</div>
-            <ul class="cv-points">
-              <li>Completing the <strong>AWS Certified Solutions Architect – Associate</strong> certification (in progress), alongside hands-on data engineering projects.</li>
-            </ul>
-          </div>
 
           <div class="cv-role reveal">
             <div class="cv-role-head">
@@ -260,7 +249,7 @@
             </div>
             <div class="cv-role-org">Freelance (Self-Employed) · Remote</div>
             <ul class="cv-points">
-              <li>Delivered <strong>10+ end-to-end data platforms</strong> as an independent consultant, turning fragmented multi-source client data into reliable, analytics-ready pipelines with measurable SLAs and full lineage.</li>
+              <li>Delivered <strong>10+ end-to-end data platforms</strong> as an independent consultant, turning fragmented multi-source client data into reliable, analytics-ready pipelines with measurable SLAs and full lineage. One example is the <a class="text-link" href="projects.html#london-housing">London housing pipeline</a>: three official sources, 57 automated tests and borough-level metrics.</li>
               <li>Reduced cloud warehouse query costs by <strong>~40%</strong> by re-engineering transformations into incremental dbt models with partitioning on BigQuery.</li>
               <li>Increased automated data quality test coverage to <strong>95%+</strong> with dbt tests and Great Expectations, catching schema and freshness issues before they reached stakeholders.</li>
               <li>Cut data preparation defects by <strong>~30%</strong> by enforcing deduplication, schema contracts, and validation at ingestion.</li>
@@ -270,10 +259,10 @@
 
           <div class="cv-role reveal">
             <div class="cv-role-head">
-              <h3 class="cv-role-title">Data Engineer</h3>
+              <h3 class="cv-role-title">Data Engineer &amp; Peer Mentor</h3>
               <span class="cv-role-period">Apr 2024 – Jul 2025</span>
             </div>
-            <div class="cv-role-org">Somalis in Tech</div>
+            <div class="cv-role-org">Somalis in Tech · Full-time · London, UK · Hybrid</div>
             <ul class="cv-points">
               <li>Developed Python ingestion scripts and scheduled ETL jobs, improving data freshness from <strong>~6 hours to ~45 minutes</strong> and automating ~65% of manual reporting.</li>
               <li>Built and optimised SQL transformations to produce analytics-ready tables for recurring KPI reporting, with consistent naming conventions and clear definitions.</li>
@@ -289,7 +278,7 @@
               <h3 class="cv-role-title">Data Analyst</h3>
               <span class="cv-role-period">Jun 2023 – Feb 2024</span>
             </div>
-            <div class="cv-role-org">HQ Analytics</div>
+            <div class="cv-role-org">HQ Analytics · Full-time · Dubai, UAE · Remote</div>
             <ul class="cv-points">
               <li>Built repeatable data preparation workflows in <strong>Python and SQL</strong> with deduplication and schema validation, reducing data defects by <strong>30%</strong>, cutting preparation time from 10 hours to 5 hours per reporting cycle, and reducing analysis cycle time for recurring workflows by <strong>38%</strong>.</li>
               <li>Automated data extraction with scheduled jobs and daily refresh pipelines, saving <strong>~6 hours</strong> of manual effort per week and improving stakeholder turnaround from <strong>3 days to same-day</strong> delivery.</li>
@@ -300,20 +289,31 @@
               <li>Profiled source systems (null, duplicate, and distribution checks), documented assumptions, and worked with analysts to make sure warehouse schemas supported dashboards and ad-hoc analysis.</li>
             </ul>
           </div>
+
+          <div class="cv-role reveal">
+            <div class="cv-role-head">
+              <h3 class="cv-role-title">AWS Certified Solutions Architect – Associate</h3>
+              <span class="cv-role-period">In progress</span>
+            </div>
+            <div class="cv-role-org">Self-directed · London, UK</div>
+            <ul class="cv-points">
+              <li>Studying for the certification alongside hands-on data engineering projects. I already use S3, IAM, EC2 and RDS from freelance and Somalis in Tech work.</li>
+            </ul>
+          </div>
         </div>
 
         <div class="cv-block">
           <h2 class="section-label reveal" id="cv-projects">Selected Projects</h2>
           <div class="cv-projects">
             <div class="cv-project reveal">
+              <h3><a href="projects.html#london-housing">London Housing Affordability</a></h3>
+              <p>Began as a freelance client brief. HM Land Registry and ONS releases flow through Python and PostgreSQL into tested dbt marts for all 33 boroughs, then into a public report, a dashboard and Tableau extracts.</p>
+              <div class="pcard-stack"><span class="badge">Python</span><span class="badge">PostgreSQL</span><span class="badge">dbt</span><span class="badge">GitHub Actions</span><span class="badge">Tableau</span></div>
+            </div>
+            <div class="cv-project reveal d1">
               <h3><a href="projects.html#streamshop-cdc">StreamShop CDC Analytics Stack</a></h3>
               <p>Production-style CDC pipeline: Postgres changes stream through Debezium into Redpanda and land in ClickHouse via a Python sink. Analytics marts and an SCD Type 2 snapshot in dbt, with schema registry and CI validating models and contracts.</p>
               <div class="pcard-stack"><span class="badge">Postgres</span><span class="badge">Debezium</span><span class="badge">Redpanda</span><span class="badge">ClickHouse</span><span class="badge">dbt</span><span class="badge">GitHub Actions</span></div>
-            </div>
-            <div class="cv-project reveal d1">
-              <h3><a href="projects.html#air-quality-lakehouse">London Air Quality &amp; Weather Lakehouse</a></h3>
-              <p>Containerised lakehouse pulling hourly OpenAQ and Open-Meteo data via Airflow, landing raw JSON in MinIO, upserting into Postgres, modelling incrementally in dbt, validating with Great Expectations, and serving Metabase dashboards.</p>
-              <div class="pcard-stack"><span class="badge">Airflow</span><span class="badge">MinIO</span><span class="badge">Postgres</span><span class="badge">dbt</span><span class="badge">Great Expectations</span><span class="badge">Metabase</span></div>
             </div>
             <div class="cv-project reveal">
               <h3><a href="projects.html#tfl-lakehouse">TfL Real-Time Lakehouse</a></h3>
@@ -428,6 +428,6 @@
   </div>
 </footer>
 
-<script src="assets/script.js?v=20261220"></script>
+<script src="assets/script.js?v=20261226"></script>
 </body>
 </html>

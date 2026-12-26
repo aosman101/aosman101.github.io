@@ -59,14 +59,19 @@ const pcards = document.querySelectorAll('.pcard');
 if (filterBtns.length && pcards.length) {
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      filterBtns.forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       const f = btn.dataset.filter;
       pcards.forEach(card => {
         const cats = card.dataset.cats || '';
         const match = f === 'all' || cats.split(' ').includes(f);
         card.classList.toggle('hidden', !match);
-        card.setAttribute('aria-hidden', String(!match));
+      });
+      /* Drop the "More projects" heading when nothing under it matches */
+      document.querySelectorAll('.more-work').forEach(s => {
+        s.hidden = !s.querySelector('.pcard:not(.hidden)');
       });
     });
   });
@@ -308,23 +313,16 @@ if (filterBtns.length && pcards.length) {
     { title: 'Writing', section: 'Pages', href: 'writing.html', keywords: 'articles blog posts' },
     { title: 'CV', section: 'Pages', href: 'cv.html', keywords: 'resume curriculum vitae experience' },
     { title: 'Contact', section: 'Pages', href: 'contact.html', keywords: 'email get in touch hire' },
+    { title: 'London Housing Affordability', section: 'Projects', href: 'projects.html#london-housing', keywords: 'freelance client analytics engineering postgres dbt boroughs rent house prices tableau' },
     { title: 'TfL Real-Time Lakehouse', section: 'Projects', href: 'projects.html#tfl-lakehouse', keywords: 'streaming airflow duckdb dbt data engineering real-time' },
     { title: 'StreamShop CDC Analytics Stack', section: 'Projects', href: 'projects.html#streamshop-cdc', keywords: 'debezium kafka change data capture streaming' },
-    { title: 'London Air Quality & Weather Lakehouse', section: 'Projects', href: 'projects.html#air-quality-lakehouse', keywords: 'data engineering lakehouse weather pollution' },
+    { title: 'London Air Quality Lakehouse', section: 'Projects', href: 'projects.html#air-quality-lakehouse', keywords: 'data engineering lakehouse weather pollution' },
     { title: 'F1 RaceOps Analytics Warehouse', section: 'Projects', href: 'projects.html#f1-raceops', keywords: 'formula 1 dbt warehouse analytics racing' },
     { title: 'Premier League Analytics Warehouse', section: 'Projects', href: 'projects.html#premier-league-warehouse', keywords: 'football soccer dbt warehouse analytics' },
-    { title: 'Mini Lake — dbt + DuckDB', section: 'Projects', href: 'projects.html#mini-lake', keywords: 'dbt duckdb analytics engineering' },
+    { title: 'Mini Lake: dbt + DuckDB', section: 'Projects', href: 'projects.html#mini-lake', keywords: 'dbt duckdb analytics engineering' },
     { title: 'Deep Stock Insights', section: 'Projects', href: 'projects.html#deep-stock-insights', keywords: 'financial prediction platform machine learning stocks' },
     { title: 'AI Trading Agent', section: 'Projects', href: 'projects.html#ai-trading-agent', keywords: 'machine learning trading llm agent' },
-    { title: 'LSTM Stock Forecasting — Dissertation', section: 'Projects', href: 'projects.html#lstm-prediction', keywords: 'machine learning neural network time series dissertation tesla arima' },
-    { title: 'Missing Data — Imputation Techniques', section: 'Projects', href: 'projects.html#missing-data', keywords: 'data science statistics imputation pandas' },
-    { title: 'Chebyshev, LLN & CLT', section: 'Projects', href: 'projects.html#probability-fundamentals', keywords: 'probability statistics central limit theorem' },
-    { title: 'Linear Regression from Scratch', section: 'Projects', href: 'projects.html#linear-regression', keywords: 'data science statistics numpy gradient' },
-    { title: 'Fitness Gym Systems Design', section: 'Projects', href: 'projects.html#fitness-gym-systems', keywords: 'uml systems analysis crc' },
-    { title: 'Fitness Gym UI Prototype', section: 'Projects', href: 'projects.html#fitness-gym-ui', keywords: 'javascript spa frontend prototype' },
-    { title: 'Wallet Polymorphism Demo', section: 'Projects', href: 'projects.html#wallet-polymorphism', keywords: 'java oop inheritance polymorphism' },
-    { title: 'Casual Coded Correspondence', section: 'Projects', href: 'projects.html#coded-correspondence', keywords: 'python cryptography caesar vigenere cipher jupyter' },
-    { title: 'Storage Unit Manager', section: 'Projects', href: 'projects.html#storage-unit-manager', keywords: 'java oop classes' },
+    { title: 'LSTM Stock Forecasting (dissertation)', section: 'Projects', href: 'projects.html#lstm-prediction', keywords: 'machine learning neural network time series dissertation tesla arima' },
     { title: 'Beyond the brief: what London\u2019s housing data told me', section: 'Writing', href: 'posts/london-housing-beyond-the-brief.html', keywords: 'article housing affordability london boroughs rent mortgage freelance outlook' },
     { title: 'Building the TfL Travel App with Somalis in Tech', section: 'Writing', href: 'posts/building-the-tfl-travel-app-with-somalis-in-tech.html', keywords: 'article community case study travel app' },
     { title: 'Building a Real-Time TfL Lakehouse from Scratch', section: 'Writing', href: 'posts/building-a-tfl-realtime-lakehouse.html', keywords: 'article data engineering streaming pipeline' }
